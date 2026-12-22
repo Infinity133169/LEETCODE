@@ -2,17 +2,17 @@ class Solution {
 public:
     int majorityElement(vector<int>& nums) {
 
-        map<int,int>mpp;
-        int mx=0;
-        int k=nums.size()/2;
-        for(int i=0;i<nums.size();i++){
-            mpp[nums[i]]++;
+        int count,candidate;
+        count=0;
+        for(auto x : nums){
+            if(count==0){
+                candidate=x;
+            }
+            if(x==candidate) count++;
+            else{
+                count--;
+            }
         }
-        for(auto it:mpp){
-
-            if(it.second>k) return it.first;
-            
-        }
-        return -1;
+        return candidate;;
     }
 };
