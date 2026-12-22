@@ -1,24 +1,40 @@
 class Solution {
 public:
-    int numSubarraysWithSum(vector<int>& nums, int goal) {
 
+    int count(vector<int>&nums,int goal){
+        
         int n=nums.size();
-        int i,j,count,freq;
-        freq=0;
-        for(i=0;i<n;i++){
-            count=0;
-            // freq=0;
-            for(j=i;j<n;j++){
-                if(count<=goal){
-                    count += nums[j];
-                    if(count==goal) freq++;
-                }
-                else break;
-                    
+        int l,r,sm,cnt;
+        l=r=sm=cnt=0;
+
+        while(r<n){
+
+            if(goal<0)return 0;
+
+            sm+=nums[r];
+            while(sm>goal){
+                sm-=nums[l];
+                l++;
             }
+            cnt+=(r-l+1);
+            r++;
+
         }
 
-        return freq;
+
+
+
+
+        return cnt;
+        
+    }
+
+
+    int numSubarraysWithSum(vector<int>& nums, int goal) {
+
+        int n=count(nums,goal);
+        int m=count(nums,goal-1);
+        return n-m;
         
     }
 };
