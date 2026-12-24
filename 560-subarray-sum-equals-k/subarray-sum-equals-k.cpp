@@ -3,7 +3,7 @@ public:
      int subarraySum(vector<int>& nums, int k) {
 
 
-        map<int,int>mpp;
+        unordered_map<int,int>mpp;
         mpp[0]=1;
         int sum=0,cnt=0;
         for(int x:nums){
