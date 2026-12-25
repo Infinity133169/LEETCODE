@@ -12,10 +12,10 @@ public:
                 hash[s[j]-'a']++;
                 mxfreq=0;
                 mnfreq=j-i+1;
-                for(int f:hash){
-                    if(f>0){
-                        mxfreq=max(mxfreq,f);
-                        mnfreq=min(mnfreq,f);
+                for(int k=0;k<26;k++){
+                    if(hash[k]>0){
+                        mxfreq=max(mxfreq,hash[k]);
+                        mnfreq=min(mnfreq,hash[k]);
                     }
                 }
 
