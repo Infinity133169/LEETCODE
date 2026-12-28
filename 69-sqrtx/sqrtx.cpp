@@ -2,13 +2,29 @@ class Solution {
 public:
     int mySqrt(int x) {
 
-        int i=1;
+        // int i=1;
         // long long ans=1;
-        while(1LL*i*i<=x){
-            i=i+1;
-            // ans=i*i;
+
+        int l=0;
+        int r=x;
+        int ans=1;
+        while(l<=r){
+
+            int mid=(l+r)/2;
+            long long square=1LL*mid*mid;
+
+            if(square>x) r=mid-1;
+            else{
+                ans=mid;
+                l=mid+1;
+            }
+
+
+            
+    
+        
         }
-        return i-1;
+        return ans;
         
     }
 };
